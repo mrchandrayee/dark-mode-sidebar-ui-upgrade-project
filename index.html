@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dark Mode Sidebar UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<main class="page">
+<header class="hero"><h1>DARK MODE SIDEBAR<br>UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+<div class="comparison">
+<section class="demo">
+<h2>BASIC SIDEBAR UI</h2>
+<aside class="sidebar basic-sidebar" aria-label="Basic sidebar">
+  <div class="brand-row"><span class="brand-mark">⌘</span><strong>DarkPanel</strong><button class="mini-toggle" aria-label="Sidebar preview toggle">◫</button></div>
+  <nav class="nav-list">
+    <button class="nav-link active" data-page="Overview"><span class="nav-icon">⌂</span><span>Overview</span></button>
+    <button class="nav-link" data-page="Collections"><span class="nav-icon">◇</span><span>Collections</span></button>
+    <button class="nav-link" data-page="Discover"><span class="nav-icon">✧</span><span>Discover</span></button>
+    <button class="nav-link" data-page="Saved"><span class="nav-icon">♧</span><span>Saved</span></button>
+    <button class="nav-link" data-page="Notifications"><span class="nav-icon">♧</span><span>Notifications</span></button>
+    <button class="nav-link" data-page="Profile"><span class="nav-icon">♙</span><span>Profile</span></button>
+    <button class="nav-link" data-page="Preferences"><span class="nav-icon">☷</span><span>Preferences</span></button>
+  </nav>
+  <div class="user-row"><span class="avatar">AV</span><span class="user-copy"><b>Design &amp; Code With AV</b><small>Creator</small></span></div>
+</aside>
+</section>
+
+<section class="demo premium-demo">
+<h2>PREMIUM SIDEBAR UI</h2>
+<aside class="sidebar premium-sidebar" id="premiumSidebar" aria-label="Premium sidebar">
+  <div class="brand-row">
+    <span class="brand-mark">⌘</span><strong class="brand-name">DarkPanel</strong>
+    <button class="collapse-toggle" id="collapseToggle" aria-label="Collapse sidebar" title="Collapse sidebar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M14 9l-3 3 3 3"/></svg>
+    </button>
+  </div>
+  <nav class="nav-list">
+    <button class="nav-link" data-page="Overview" title="Overview"><span class="nav-icon">⌂</span><span class="nav-label">Overview</span></button>
+    <div class="nav-group">
+      <button class="nav-link active expandable" data-page="Workspace" aria-expanded="true" title="Workspace">
+        <span class="nav-icon">▦</span><span class="nav-label">Workspace</span><span class="nav-chevron">⌃</span>
+      </button>
+      <div class="subnav">
+        <button data-page="My Workspace">My Workspace</button>
+        <button data-page="Recent Activity">Recent Activity</button>
+        <button data-page="Shared With Me">Shared With Me</button>
+      </div>
+    </div>
+    <button class="nav-link" data-page="Inbox" title="Inbox"><span class="nav-icon">▱</span><span class="nav-label">Inbox</span><span class="count">6</span></button>
+    <div class="nav-group">
+      <button class="nav-link expandable" data-page="Creative" aria-expanded="false" title="Creative">
+        <span class="nav-icon">✧</span><span class="nav-label">Creative</span><span class="nav-chevron">⌄</span>
+      </button>
+      <div class="subnav"><button data-page="Design Studio">Design Studio</button><button data-page="Assets">Assets</button></div>
+    </div>
+    <button class="nav-link" data-page="Analytics" title="Analytics"><span class="nav-icon">♧</span><span class="nav-label">Analytics</span></button>
+    <button class="nav-link" data-page="Favorites" title="Favorites"><span class="nav-icon">☆</span><span class="nav-label">Favorites</span></button>
+    <button class="nav-link" data-page="Team" title="Team"><span class="nav-icon">♧</span><span class="nav-label">Team</span></button>
+  </nav>
+  <div class="settings-area"><button class="nav-link" data-page="Settings" title="Settings"><span class="nav-icon">⚙</span><span class="nav-label">Settings</span></button></div>
+  <div class="user-row">
+    <span class="avatar">AV</span><span class="user-copy"><b>Design &amp; Code With AV</b><small>Pro Creator</small></span>
+    <button class="more-btn" aria-label="Profile options" title="Profile options">···</button>
+  </div>
+</aside>
+</section>
+</div>
+<div class="selection-status" id="selectionStatus" aria-live="polite">Selected: Workspace</div>
+
+<section class="code-grid" aria-label="Readable source code from the video">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;aside class="sidebar premium-sidebar"&gt;
+  &lt;button class="toggle-btn"
+    onclick="toggleSidebar()"&gt;
+    &lt;i data-lucide="panel-left-close"&gt;&lt;/i&gt;
+  &lt;/button&gt;
+  &lt;nav class="sidebar-nav"&gt;
+    &lt;a class="nav-item active"&gt;
+      &lt;i data-lucide="house"&gt;&lt;/i&gt;
+      &lt;span&gt;Overview&lt;/span&gt;
+    &lt;/a&gt;
+    &lt;div class="nav-group"&gt;
+      &lt;a class="nav-item"&gt;
+        &lt;i data-lucide="layout-grid"&gt;&lt;/i&gt;
+        &lt;span&gt;Workspace&lt;/span&gt;
+      &lt;/a&gt;
+      &lt;div class="sub-menu"&gt;
+        &lt;a&gt;My Workspace&lt;/a&gt;
+        &lt;a&gt;Recent Activity&lt;/a&gt;
+        &lt;a&gt;Shared With Me&lt;/a&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/nav&gt;
+&lt;/aside&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.premium-sidebar</em> {
+  background: linear-gradient(155deg,
+    #151321 0%, #10121b 50%, #0e1017 100%);
+  box-shadow: 0 20px 60px rgba(0,0,0,.45),
+    inset 0 1px 0 rgba(255,255,255,.06);
+}
+
+<em>.premium-sidebar.collapsed</em> {
+  width: 76px;
+}
+
+<em>.premium-sidebar .nav-item.active</em> {
+  background: linear-gradient(100deg,
+    #873de2, #7656f4, #4eabff);
+  color: #fff;
+}
+
+<em>.premium-sidebar .sub-menu</em> {
+  border-left: 1px solid rgba(255,255,255,.12);
+}</code></pre></div>
+</section>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+</main>
+<script src="js/app.js"></script>
+</body></html>
